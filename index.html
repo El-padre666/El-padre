@@ -1,49 +1,43 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080d24">
-<title>Debaixo da mesma lua</title>
-<style>
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#080d24}
-body{min-height:100vh;display:grid;place-items:center;padding:32px 16px;color:#f1efff;background:radial-gradient(ellipse at 50% 0%,#242c57 0%,#111936 44%,#080d24 84%);font-family:Georgia,serif;overflow-x:hidden}
-#sky{position:fixed;inset:0;pointer-events:none;overflow:hidden}
-.star{position:absolute;width:2px;height:2px;border-radius:50%;background:#f2efff;box-shadow:0 0 8px 2px #b9c7ff;animation:twinkle var(--dur) ease-in-out infinite;animation-delay:var(--delay);opacity:.25}
-@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:.9;transform:scale(1.4)}}
-main{position:relative;z-index:1;width:min(100%,960px);text-align:center}
-.eyebrow{font:11px system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#b9bfdf;margin:0 0 10px}
-h1{font-size:clamp(28px,5vw,44px);font-weight:400;margin:0 0 20px}
-.scene{position:relative;width:100%;overflow:hidden;border:1px solid #cdd3ff33;border-radius:10px;background:#080d24;box-shadow:0 22px 70px #0008;line-height:0}
-.scene img{display:block;width:100%;height:auto;max-width:100%;object-fit:contain}
-.scene:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 42% 18%,#e3e8ff15,transparent 38%);animation:moon 7s ease-in-out infinite alternate}
-@keyframes moon{from{opacity:.25}to{opacity:.8}}
-.caption{margin:18px auto 0;color:#c2c6df;font-size:16px;line-height:1.75}
-.music{margin:22px auto 0;padding:16px;width:min(100%,500px);border:1px solid #cdd3ff28;border-radius:10px;background:#0f1631bb}
-.music p{margin:0 0 12px;font:12px system-ui,sans-serif;letter-spacing:.08em;color:#e4e4f7}
-.music a{display:inline-block;padding:11px 16px;border:1px solid #cdd3ff55;border-radius:7px;color:#f3f1ff;text-decoration:none;font:14px system-ui,sans-serif}
-.hint{margin:10px 0 0!important;font-size:11px!important;letter-spacing:0!important;color:#929cbd!important;line-height:1.5}
-@media(prefers-reduced-motion:reduce){.star,.scene:after{animation:none}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100d25">
+  <title>Vidoka ♡</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px 16px;
+      color:#fff4ff;background:radial-gradient(ellipse at 50% 15%,#39245e 0%,#191431 42%,#0c0b1b 100%);
+      font-family:Georgia,'Times New Roman',serif;text-align:center;overflow-x:hidden}
+    main{width:min(100%,560px);position:relative}
+    .stars{position:fixed;inset:0;pointer-events:none;opacity:.65;
+      background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#d9b8ff 1px,transparent 1.5px);
+      background-size:83px 83px,127px 127px;background-position:10px 15px,42px 61px}
+    h1{font-size:clamp(2.4rem,9vw,4.2rem);letter-spacing:.06em;margin:0 0 5px;
+      color:#e6c5ff;text-shadow:0 0 14px #c17aff,0 0 35px #8c4fd8}
+    .subtitle{font-size:clamp(1.05rem,4vw,1.35rem);color:#f8d9f0;margin:0 0 20px;font-style:italic}
+    .frame{position:relative;padding:10px;border:1px solid #b78ad7;border-radius:18px;
+      background:linear-gradient(145deg,#ffffff18,#a66bd21a);box-shadow:0 0 35px #a45bce45,0 20px 65px #0008}
+    img{display:block;width:100%;height:auto;border-radius:10px;image-rendering:pixelated}
+    .message{font-size:clamp(1rem,3.8vw,1.25rem);line-height:1.65;color:#f1e6ff;
+      margin:22px auto 0;max-width:440px}
+    .signature{margin-top:17px;color:#d7b6ee;font-size:.95rem;letter-spacing:.04em}
+    .heart{color:#f4a9dc;display:inline-block;animation:pulse 1.5s ease-in-out infinite}
+    @keyframes pulse{50%{transform:scale(1.22);text-shadow:0 0 16px #ff8ad5}}
+    @media(prefers-reduced-motion:reduce){.heart{animation:none}}
+  </style>
 </head>
 <body>
-<div id="sky" aria-hidden="true"></div>
-<main>
-<p class="eyebrow">um lugar tranquilo, só nosso</p>
-<h1>Debaixo da mesma lua</h1>
-<div class="scene">
-  <img src="./cena-vitoria.jpg" alt="Casal abraçado à beira de um lago sob a lua cheia e as estrelas">
-</div>
-<p class="caption">Que, por alguns instantes, o mundo fique quietinho.<br>Que a gente encontre paz no abraço um do outro.</p>
-<section class="music">
-<p>♫ UMA MÚSICA PARA ACOMPANHAR ESSE MOMENTO</p>
-<a href="https://www.youtube.com/watch?v=vGJTaP6anOU" target="_blank" rel="noopener noreferrer">▶ Ouvir Can't Help Falling In Love — Elvis Presley</a>
-<p class="hint">A música abre no YouTube. A disponibilidade de anúncios depende da plataforma, da conta e do navegador.</p>
-</section>
-</main>
-<script>
-const sky=document.getElementById('sky');let seed=29;const rand=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
-for(let i=0;i<60;i++){const s=document.createElement('i');s.className='star';s.style.left=(rand()*100)+'%';s.style.top=(rand()*100)+'%';s.style.setProperty('--delay',(-rand()*7)+'s');s.style.setProperty('--dur',(4+rand()*4)+'s');sky.appendChild(s)}
-</script>
+  <div class="stars"></div>
+  <main>
+    <h1>Vidoka</h1>
+    <p class="subtitle">eu te amo <span class="heart">♡</span></p>
+    <div class="frame">
+      <img src="lola-vidoka.gif" alt="Animação em pixel art: Lola caminha até Vidoka e a abraça sob a luz da lua.">
+    </div>
+    <p class="message">Você não precisa estar bem todos os dias.<br>Até nos dias difíceis, você merece amor, carinho e cuidado.</p>
+    <p class="signature">Com todo meu amor, sempre. <span class="heart">♥</span></p>
+  </main>
 </body>
 </html>

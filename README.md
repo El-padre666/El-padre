@@ -1,13 +1,14 @@
-# O céu guardou um segredo — Vitória 🌙
+# Vidoka ♡
 
-Página interativa em HTML, CSS e JavaScript puro: céu estrelado, lua pixelada clicável, nuvens em movimento, brilhos rosados e mensagens aleatórias.
+Uma pequena homenagem em pixel art: Lola se aproxima, abraça Vidoka e a mensagem aparece junto da animação.
 
 ## Publicar no GitHub Pages
-1. Crie um repositório público no GitHub.
-2. Envie `index.html` para a raiz do repositório.
-3. Acesse **Settings → Pages**.
-4. Em **Build and deployment**, escolha **Deploy from a branch**.
-5. Selecione `main` e `/(root)` e salve.
 
-## Personalizar
-Edite o array `notes` no final de `index.html` para trocar as mensagens.
+1. Crie um repositório no GitHub (por exemplo, `vidoka`).
+2. Envie **os dois arquivos** `index.html` e `lola-vidoka.gif` para a raiz do repositório.
+3. Abra **Settings → Pages**.
+4. Em **Build and deployment**, selecione **Deploy from a branch**.
+5. Escolha a branch `main` e a pasta `/(root)`, depois clique em **Save**.
+6. Aguarde o GitHub publicar o site. O endereço aparecerá nessa mesma página.
+
+Não precisa instalar nada: o site funciona direto no navegador e a animação começa automaticamente.
