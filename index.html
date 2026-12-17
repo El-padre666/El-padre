@@ -1,43 +1,118 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#100d25">
-  <title>Vidoka ♡</title>
-  <style>
-    *{box-sizing:border-box}
-    body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px 16px;
-      color:#fff4ff;background:radial-gradient(ellipse at 50% 15%,#39245e 0%,#191431 42%,#0c0b1b 100%);
-      font-family:Georgia,'Times New Roman',serif;text-align:center;overflow-x:hidden}
-    main{width:min(100%,560px);position:relative}
-    .stars{position:fixed;inset:0;pointer-events:none;opacity:.65;
-      background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#d9b8ff 1px,transparent 1.5px);
-      background-size:83px 83px,127px 127px;background-position:10px 15px,42px 61px}
-    h1{font-size:clamp(2.4rem,9vw,4.2rem);letter-spacing:.06em;margin:0 0 5px;
-      color:#e6c5ff;text-shadow:0 0 14px #c17aff,0 0 35px #8c4fd8}
-    .subtitle{font-size:clamp(1.05rem,4vw,1.35rem);color:#f8d9f0;margin:0 0 20px;font-style:italic}
-    .frame{position:relative;padding:10px;border:1px solid #b78ad7;border-radius:18px;
-      background:linear-gradient(145deg,#ffffff18,#a66bd21a);box-shadow:0 0 35px #a45bce45,0 20px 65px #0008}
-    img{display:block;width:100%;height:auto;border-radius:10px;image-rendering:pixelated}
-    .message{font-size:clamp(1rem,3.8vw,1.25rem);line-height:1.65;color:#f1e6ff;
-      margin:22px auto 0;max-width:440px}
-    .signature{margin-top:17px;color:#d7b6ee;font-size:.95rem;letter-spacing:.04em}
-    .heart{color:#f4a9dc;display:inline-block;animation:pulse 1.5s ease-in-out infinite}
-    @keyframes pulse{50%{transform:scale(1.22);text-shadow:0 0 16px #ff8ad5}}
-    @media(prefers-reduced-motion:reduce){.heart{animation:none}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d20">
+<title>Sob a mesma Lua 🌙</title>
+<style>
+  :root { color-scheme: dark; --moon:#e5eaff; --soft:#c9d4f5; }
+  * { box-sizing: border-box; }
+  body {
+    margin:0; min-height:100vh; overflow-x:hidden; color:#f4f5ff;
+    font-family: Georgia, 'Times New Roman', serif;
+    background: radial-gradient(ellipse at 50% 15%, #27345d 0%, #111a37 38%, #080d20 78%);
+  }
+  .sky { position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:0; }
+  .stars, .stars:before, .stars:after {
+    position:absolute; inset:-100px; content:""; opacity:.65;
+    background-image:
+      radial-gradient(1px 1px at 8% 18%,#fff 99%,transparent),
+      radial-gradient(1.5px 1.5px at 24% 72%,#dce5ff 99%,transparent),
+      radial-gradient(1px 1px at 41% 32%,#fff 99%,transparent),
+      radial-gradient(2px 2px at 63% 16%,#fff 99%,transparent),
+      radial-gradient(1px 1px at 77% 61%,#dce5ff 99%,transparent),
+      radial-gradient(1px 1px at 91% 29%,#fff 99%,transparent),
+      radial-gradient(1px 1px at 54% 84%,#fff 99%,transparent);
+    background-size:420px 340px; animation: drift 75s linear infinite;
+  }
+  .stars:before { transform:translate(120px,80px); opacity:.45; animation-duration:110s; }
+  .stars:after { transform:translate(-90px,140px); opacity:.3; animation-duration:135s; }
+  @keyframes drift { to { transform:translateY(340px); } }
+  .moon {
+    position:absolute; width:clamp(115px,24vw,205px); aspect-ratio:1; border-radius:50%;
+    top:8vh; left:50%; transform:translateX(-50%);
+    background:radial-gradient(circle at 35% 30%,#fff 0%,#eef1ff 38%,#c7d2ef 72%,#9eadd3 100%);
+    box-shadow:0 0 35px 10px #cbd8ff38, 0 0 110px 35px #a9bfff25;
+  }
+  .moon:after { content:""; position:absolute; inset:0; border-radius:50%;
+    background:radial-gradient(circle at 72% 62%,#9aa9ce25 0 8%,transparent 9%),
+      radial-gradient(circle at 32% 67%,#8b9abe20 0 6%,transparent 7%); }
+  .horizon { position:fixed; bottom:0; left:0; width:100%; height:25vh; z-index:0;
+    background:linear-gradient(transparent,#080d20 78%); }
+  main { position:relative; z-index:1; width:min(760px,92vw); margin:0 auto;
+    padding: min(34vh,310px) 0 70px; text-align:center; }
+  .eyebrow { letter-spacing:.28em; text-transform:uppercase; font:11px Arial,sans-serif;
+    color:#b8c8f4; opacity:.85; }
+  h1 { font-size:clamp(34px,7vw,60px); font-weight:normal; margin:14px 0 10px;
+    color:#f0f2ff; text-shadow:0 0 25px #a9bfff55; }
+  .subtitle { color:#bdc9e9; font-size:16px; font-style:italic; margin-bottom:30px; }
+  .panel { padding:clamp(22px,5vw,42px); border:1px solid #c7d5ff2c;
+    border-radius:24px; background:linear-gradient(145deg,#ffffff10,#a9bfff08);
+    box-shadow:0 18px 70px #0005; backdrop-filter:blur(12px); }
+  .message { color:#e4e9fb; font-size:clamp(17px,2.6vw,20px); line-height:1.9;
+    white-space:pre-line; text-align:left; }
+  .message p { margin:0 0 18px; }
+  .signature { text-align:right; color:#c6d3f7; font-style:italic; margin-top:26px; }
+  .controls { display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin:25px 0 12px; }
+  button { border:1px solid #d9e2ff55; color:#f7f8ff; background:#a9bfff20;
+    border-radius:999px; padding:13px 20px; font-size:14px; cursor:pointer;
+    transition:.2s ease; }
+  button:hover { background:#a9bfff38; transform:translateY(-2px); }
+  .hint { font:12px/1.6 Arial,sans-serif; color:#aebbdc; opacity:.85; }
+  audio { display:none; }
+  footer { margin-top:28px; color:#8f9dbf; font:11px Arial,sans-serif; letter-spacing:.08em; }
+  @media (prefers-reduced-motion: reduce) { *,*:before,*:after { animation:none!important; transition:none!important; } }
+</style>
 </head>
 <body>
-  <div class="stars"></div>
-  <main>
-    <h1>Vidoka</h1>
-    <p class="subtitle">eu te amo <span class="heart">♡</span></p>
-    <div class="frame">
-      <img src="lola-vidoka.gif" alt="Animação em pixel art: Lola caminha até Vidoka e a abraça sob a luz da lua.">
+<div class="sky"><div class="stars"></div><div class="moon"></div></div>
+<div class="horizon"></div>
+<main>
+  <div class="eyebrow">uma pequena pausa no mundo</div>
+  <h1>Sob a mesma Lua</h1>
+  <div class="subtitle">Para você, com todo o carinho do meu coração.</div>
+
+  <section class="panel">
+    <div class="message" id="message">
+      <p>Vidoka, se eu pudesse, por alguns minutos, faria o mundo ficar em silêncio só para você descansar o coração.</p>
+      <p>Queria que, enquanto você escuta minha voz, lembrasse de uma coisa: você não precisa estar bem o tempo inteiro. Não precisa esconder o cansaço, fingir um sorriso ou encontrar palavras para explicar tudo o que sente. Você pode simplesmente ser você. Até nos dias difíceis, continua sendo alguém que merece carinho, paciência e cuidado.</p>
+      <p>Eu amo os seus detalhes. Seu jeito, seu sorriso, seus olhos, suas pequenas manias e até aqueles momentos em que você não sabe muito bem o que dizer. Não amo somente os seus dias bonitos. Quero aprender a estar presente também nos dias nublados, sem exigir que você melhore só para me tranquilizar.</p>
+      <p>Eu sei que nem sempre acertei. Sei que algumas atitudes minhas podem ter machucado você, e não quero tentar consertar isso apenas com palavras bonitas. Quero que o tempo e minhas atitudes mostrem que estou disposto a amadurecer, ouvir mais e cuidar melhor do que existe entre nós.</p>
+      <p>Não estou te mandando isso para cobrar uma resposta, apagar um dia difícil ou pedir que você esqueça qualquer coisa. É só para que, por um instante, você se sinta abraçada. Para lembrar que sua existência importa, que seus sentimentos merecem espaço e que você não precisa enfrentar tudo tentando parecer forte.</p>
+      <p>Se hoje tudo estiver pesado, respira devagar. Vai no seu tempo. Que a noite te traga um pouquinho de paz e que amanhã seja mais gentil com você.</p>
+      <p>Eu te amo, minha Lindona. E, se algum dia você olhar para a lua, quero que se lembre de que existe alguém aqui desejando, de coração, que você fique bem.</p>
     </div>
-    <p class="message">Você não precisa estar bem todos os dias.<br>Até nos dias difíceis, você merece amor, carinho e cuidado.</p>
-    <p class="signature">Com todo meu amor, sempre. <span class="heart">♥</span></p>
-  </main>
+    <div class="signature">Com amor, Biel. ❤️</div>
+  </section>
+
+  <div class="controls">
+    <button id="play" type="button">▶ Ouvir minha mensagem</button>
+    <button id="music" type="button">♫ Ligar música</button>
+    <button id="pause" type="button">Ⅱ Pausar</button>
+  </div>
+  <div class="hint" id="hint">Adicione sua gravação como <strong>voz.mp3</strong> e uma música instrumental como <strong>musica.mp3</strong>, na mesma pasta deste arquivo.</div>
+  <audio id="voice" src="voz.mp3" preload="metadata"></audio>
+  <audio id="background" src="musica.mp3" loop preload="metadata"></audio>
+  <footer>FEITO COM CARINHO, SOB A MESMA LUA</footer>
+</main>
+<script>
+  const voice = document.getElementById('voice');
+  const music = document.getElementById('background');
+  const hint = document.getElementById('hint');
+  document.getElementById('play').addEventListener('click', async () => {
+    try { await voice.play(); hint.textContent = 'Reproduzindo sua mensagem. ❤️'; }
+    catch { hint.textContent = 'Não encontrei voz.mp3. Coloque sua gravação na mesma pasta deste HTML.'; }
+  });
+  document.getElementById('music').addEventListener('click', async () => {
+    try { await music.play(); hint.textContent = 'A música está tocando. 🌙'; }
+    catch { hint.textContent = 'Não encontrei musica.mp3. Coloque a música na mesma pasta deste HTML.'; }
+  });
+  document.getElementById('pause').addEventListener('click', () => {
+    voice.pause(); music.pause(); hint.textContent = 'Tudo pausado. Quando quiser, é só continuar.';
+  });
+  voice.addEventListener('error', () => { hint.textContent = 'Adicione voz.mp3 à pasta para ouvir a narração.'; });
+  music.addEventListener('error', () => { hint.textContent = 'Adicione musica.mp3 à pasta para ouvir a trilha.'; });
+</script>
 </body>
 </html>
